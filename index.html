@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game - Play Now</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <h1 class="game-title">🐍 Snake Game</h1>
+            <p class="game-subtitle">Classic Snake Game with Modern Design</p>
+        </header>
+
+        <div class="game-wrapper">
+            <div class="game-info">
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-label">Current Score</span>
+                        <span class="score-value" id="currentScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">High Score</span>
+                        <span class="score-value high-score" id="highScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Level</span>
+                        <span class="score-value" id="level">1</span>
+                    </div>
+                </div>
+
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary">Start Game</button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+                    <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                </div>
+
+                <div class="difficulty-selector">
+                    <label for="difficultySelect">Difficulty:</label>
+                    <select id="difficultySelect">
+                        <option value="easy">Easy (Speed: 5)</option>
+                        <option value="medium" selected>Medium (Speed: 8)</option>
+                        <option value="hard">Hard (Speed: 12)</option>
+                    </select>
+                </div>
+
+                <div class="game-status" id="gameStatus"></div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>How to Play</h2>
+            <ul>
+                <li>Use <strong>Arrow Keys</strong> or <strong>WASD</strong> to move the snake</li>
+                <li>Eat the red food squares to grow and score points</li>
+                <li>Avoid hitting the walls or your own body</li>
+                <li>Each food eaten increases your score by 10 points</li>
+                <li>Your speed increases as your score grows</li>
+                <li>Try to beat your high score!</li>
+            </ul>
+        </div>
+
+        <footer class="game-footer">
+            <p>&copy; 2024 Snake Game. Built with HTML5 Canvas and Vanilla JavaScript.</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
